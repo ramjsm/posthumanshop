@@ -105,15 +105,29 @@ export default function Home() {
             </div>
           </div>
           
-          {/* Right side - Visual element */}
+          {/* Right side - Hero Video */}
           <div className="relative">
-            <div className="aspect-square bg-gradient-to-br from-primary-500/10 via-transparent to-secondary-500/10 rounded-2xl border border-primary-500/20 backdrop-blur-sm">
-              <div className="absolute inset-4 bg-gradient-to-br from-primary-600/20 to-secondary-600/20 rounded-xl border border-primary-400/30">
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="text-8xl opacity-20">🧬</div>
-                </div>
+            <div className="aspect-square bg-gradient-to-br from-primary-500/10 via-transparent to-secondary-500/10 rounded-2xl border border-primary-500/20 backdrop-blur-sm overflow-hidden">
+              <div className="absolute inset-4 rounded-xl border border-primary-400/30 overflow-hidden">
+                <video 
+                  className="w-full h-full object-cover rounded-xl" 
+                  autoPlay 
+                  loop 
+                  muted 
+                  playsInline
+                >
+                  <source src="/video/hero.mp4" type="video/mp4" />
+                  {/* Fallback for browsers that don't support video */}
+                  <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-primary-600/20 to-secondary-600/20">
+                    <div className="text-8xl opacity-20">🧬</div>
+                  </div>
+                </video>
+                
+                {/* Video overlay effects */}
+                <div className="absolute inset-0 bg-gradient-to-br from-primary-500/20 via-transparent to-secondary-500/20 pointer-events-none" />
+                
                 {/* Scanning lines */}
-                <div className="absolute inset-0 overflow-hidden rounded-xl">
+                <div className="absolute inset-0 overflow-hidden rounded-xl pointer-events-none">
                   <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-secondary-400 to-transparent animate-scan-line" />
                   <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary-400 to-transparent animate-scan-line" style={{ animationDelay: '1.5s' }} />
                 </div>
