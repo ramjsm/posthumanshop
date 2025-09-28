@@ -1,0 +1,16 @@
+[build]
+  # Build command
+  command = "pnpm build"
+  
+  # Directory to publish (React Router v7 SPA builds to build/client)
+  publish = "build/client"
+
+# Redirect all routes to index.html for client-side routing
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Optional: Set Node.js version
+[build.environment]
+  NODE_VERSION = "20"
